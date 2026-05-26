@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Рівень 2 - генератор JSON</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Рівень 2 · Завдання 3</p>
+          <h1>Генератор JSON</h1>
+        </div>
+      </header>
+      <nav class="task-tabs" aria-label="Вибір реалізації завдань">
+        <a class="task-tab" href="../level1-weather/">
+          <span>Рівень 1</span>
+          <small>Прогноз погоди</small>
+        </a>
+        <a class="task-tab active" href="../level2-json-generator/generator.html">
+          <span>Рівень 2</span>
+          <small>Генератор JSON</small>
+        </a>
+        <a class="task-tab" href="../">
+          <span>Рівні 3-4</span>
+          <small>Відгуки та візуалізація</small>
+        </a>
+      </nav>
+      <section class="generator-layout">
+        <form class="panel form-panel" id="json-form">
+          <h2>Дані для JSON</h2>
+          <label>
+            Назва
+            <input id="item-name" name="name" placeholder="Наприклад, Sonic X2" required />
+          </label>
+          <label>
+            Категорія
+            <select id="item-category" name="category">
+              <option value="Техніка">Техніка</option>
+              <option value="Побут">Побут</option>
+              <option value="Послуги">Послуги</option>
+              <option value="Їжа">Їжа</option>
+              <option value="Інше">Інше</option>
+            </select>
+          </label>
+          <label>
+            Оцінка
+            <input id="item-rating" name="rating" type="number" min="1" max="5" value="5" required />
+          </label>
+          <label>
+            Коментар
+            <textarea id="item-comment" name="comment" rows="4" placeholder="Короткий опис"></textarea>
+          </label>
+          <button type="submit">Додати до JSON</button>
+        </form>
+
+        <section class="panel">
+          <h2>Згенерований JSON</h2>
+          <pre id="output" class="json-output"></pre>
+          <div class="button-row">
+            <button id="download" type="button">Завантажити JSON</button>
+            <button id="clear" class="ghost" type="button">Очистити</button>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script>
+      const form = document.getElementById("json-form");
+      const output = document.getElementById("output");
+      const items = [];
+
+      function buildData() {
+        return {
+          generatedAt: new Date().toISOString(),
+          studentVariant: 23,
+          count: items.length,
+          items
+        };
+      }
+
+      function renderJson() {
+        output.textContent = JSON.stringify(buildData(), null, 2);
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        items.push({
+          id: Date.now(),
+          name: formData.get("name").trim(),
+          category: formData.get("category"),
+          rating: Number(formData.get("rating")),
+          comment: formData.get("comment").trim()
+        });
+        form.reset();
+        document.getElementById("item-rating").value = "5";
+        renderJson();
+      });
+
+      document.getElementById("download").addEventListener("click", () => {
+        const json = JSON.stringify(buildData(), null, 2);
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "generated-products.json";
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("clear").addEventListener("click", () => {
+        items.length = 0;
+        renderJson();
+      });
+
+      renderJson();
+    </script>
+  </body>
+</html>
