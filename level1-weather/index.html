@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Рівень 1 - прогноз погоди</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">Рівень 1 · Завдання 3</p>
+          <h1>Прогноз погоди</h1>
+        </div>
+      </header>
+      <nav class="task-tabs" aria-label="Вибір реалізації завдань">
+        <a class="task-tab active" href="../level1-weather/">
+          <span>Рівень 1</span>
+          <small>Прогноз погоди</small>
+        </a>
+        <a class="task-tab" href="../level2-json-generator/generator.html">
+          <span>Рівень 2</span>
+          <small>Генератор JSON</small>
+        </a>
+        <a class="task-tab" href="../">
+          <span>Рівні 3-4</span>
+          <small>Відгуки та візуалізація</small>
+        </a>
+      </nav>
+      <section class="panel">
+        <h2>Поточна погода у Харкові</h2>
+        <p id="weather-result">Завантаження даних...</p>
+      </section>
+    </main>
+    <script>
+      const result = document.getElementById("weather-result");
+      const url = "https://api.open-meteo.com/v1/forecast?latitude=49.99&longitude=36.23&current=temperature_2m,weather_code&timezone=Europe%2FKyiv";
+      const descriptions = {
+        0: "ясно",
+        1: "переважно ясно",
+        2: "мінлива хмарність",
+        3: "хмарно",
+        45: "туман",
+        48: "паморозь",
+        51: "легка мряка",
+        61: "дощ",
+        71: "сніг",
+        95: "гроза"
+      };
+
+      fetch(url)
+        .then((response) => {
+          if (!response.ok) throw new Error("Помилка запиту");
+          return response.json();
+        })
+        .then((json) => {
+          const current = json.current;
+          const temperature = current.temperature_2m;
+          const description = descriptions[current.weather_code] || "погодні умови без детального опису";
+          result.textContent = `Температура: ${temperature} °C, опис погоди: ${description}.`;
+        })
+        .catch(() => {
+          result.textContent = "Не вдалося отримати прогноз погоди.";
+        });
+    </script>
+  </body>
+</html>

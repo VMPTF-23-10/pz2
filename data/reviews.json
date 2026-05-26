@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "title": "Бездротові навушники Sonic X2",
+    "category": "Техніка",
+    "author": "Марина",
+    "rating": 5,
+    "qualityIssue": false,
+    "text": "Чистий звук, швидке підключення і зручний кейс."
+  },
+  {
+    "id": 2,
+    "title": "Сервіс доставки FreshBox",
+    "category": "Послуги",
+    "author": "Олег",
+    "rating": 2,
+    "qualityIssue": true,
+    "text": "Замовлення запізнилося, частина продуктів була пошкоджена."
+  },
+  {
+    "id": 3,
+    "title": "Кавоварка Aroma Mini",
+    "category": "Побут",
+    "author": "Ірина",
+    "rating": 4,
+    "qualityIssue": false,
+    "text": "Компактна, проста в очищенні, але трохи шумна."
+  }
+]
+

@@ -1,0 +1,19 @@
+# Local editor settings
+.vscode/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Browser-generated export from level2-json-generator/generator.html
+generated-products.json
+
